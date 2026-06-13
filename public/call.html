@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relay — Call</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+  body { overflow: hidden; }
+</style>
+</head>
+<body>
+
+  <div id="loadingScreen" class="center-screen">
+    <div style="text-align:center;">
+      <div class="spinner"></div>
+      <div id="loadingText" style="color:var(--text-dim);font-size:13px;">Connecting…</div>
+    </div>
+  </div>
+
+  <div id="errorScreen" class="center-screen" style="display:none;">
+    <div class="card" style="max-width:420px;text-align:center;">
+      <h1 id="errorTitle">Unable to join</h1>
+      <p class="lede" id="errorMessage">Something went wrong.</p>
+      <a class="btn primary" href="/">Back to start</a>
+    </div>
+  </div>
+
+  <div id="endedScreen" class="center-screen" style="display:none;">
+    <div class="card" style="max-width:420px;text-align:center;">
+      <h1>Call ended</h1>
+      <p class="lede" id="endedMessage">This session has ended. Thanks for using Relay.</p>
+      <a class="btn primary" href="/">Back to start</a>
+    </div>
+  </div>
+
+  <div id="callShell" class="call-shell" style="display:none;">
+    <div class="call-main">
+      <div class="topbar">
+        <div class="brand">
+          <span class="dot"></span> Relay
+          <small id="sessionLabel"></small>
+        </div>
+        <div class="row">
+          <span class="badge" id="connBadge"><span class="dot"></span> connecting</span>
+          <span class="badge" id="recBadge" style="display:none;"><span class="dot"></span> recording</span>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <div class="video-tile" id="localTile">
+          <video id="localVideo" autoplay playsinline muted></video>
+          <div class="placeholder" id="localPlaceholder">Camera off</div>
+          <div class="label" id="localLabel">You</div>
+        </div>
+        <div class="video-tile" id="remoteTile">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <div class="placeholder" id="remotePlaceholder">Waiting for the other participant to join…</div>
+          <div class="label" id="remoteLabel" style="display:none;"></div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <button class="control-btn" id="micBtn" title="Mute / unmute microphone">🎤</button>
+        <button class="control-btn" id="camBtn" title="Turn camera on / off">📷</button>
+        <button class="control-btn" id="recBtn" title="Start/stop recording" style="display:none;">⏺</button>
+        <button class="control-btn end" id="endBtn" title="End call">⏹</button>
+      </div>
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <span>In-call chat</span>
+        <span class="badge" id="participantsBadge">1 connected</span>
+      </div>
+      <div class="chat-messages" id="chatMessages"></div>
+      <div class="chat-input-row">
+        <input type="file" id="fileInput" style="display:none;">
+        <button id="attachBtn" title="Share a file">📎</button>
+        <input type="text" id="chatInput" placeholder="Type a message…" maxlength="2000">
+        <button class="primary" id="sendBtn">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/call.js"></script>
+</body>
+</html>

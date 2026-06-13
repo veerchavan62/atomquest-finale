@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relay — Video Support Console</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> Relay <small>self-hosted video support</small></div>
+    <a class="btn" href="/admin.html">Admin Dashboard</a>
+  </div>
+
+  <div class="page">
+    <div class="card">
+      <h1>Start a support session</h1>
+      <p class="lede">Create a session, share the invite link with the customer, and join the call yourself as the agent. All media and chat are relayed through this server — nothing touches a third-party video provider.</p>
+
+      <label for="agentName">Your name</label>
+      <input type="text" id="agentName" placeholder="e.g. Priya Sharma" value="Agent">
+
+      <div class="row">
+        <button class="primary" id="createBtn">Create session</button>
+      </div>
+
+      <div class="invite-box" id="inviteBox">
+        <h2 style="margin-bottom:8px;">Session created</h2>
+        <p style="font-size:13px;color:var(--text-dim);margin:0 0 4px;">Share this link with the customer:</p>
+        <div class="invite-link" id="inviteLink"></div>
+        <div class="row">
+          <button id="copyBtn">Copy link</button>
+          <a class="btn primary" id="joinAsAgentBtn" target="_blank">Join as agent →</a>
+          <span class="copy-feedback" id="copyFeedback"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h2>How it works</h2>
+      <p class="lede" style="margin-bottom:0;">
+        1. Click <strong>Create session</strong> — this generates a unique session ID and one-time invite token.<br>
+        2. Send the invite link to your customer (email, SMS, chat — whatever channel you use).<br>
+        3. Click <strong>Join as agent</strong> to open your side of the call.<br>
+        4. The customer opens the link in their browser, joins from the customer waiting room, and the call connects automatically once both sides are ready.<br>
+        5. Use the controls bar to mute audio, turn off video, share files, or start a recording.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    const createBtn = document.getElementById('createBtn');
+    const inviteBox = document.getElementById('inviteBox');
+    const inviteLink = document.getElementById('inviteLink');
+    const copyBtn = document.getElementById('copyBtn');
+    const copyFeedback = document.getElementById('copyFeedback');
+    const joinAsAgentBtn = document.getElementById('joinAsAgentBtn');
+
+    createBtn.addEventListener('click', async () => {
+      createBtn.disabled = true;
+      createBtn.textContent = 'Creating…';
+      const agentName = document.getElementById('agentName').value || 'Agent';
+      try {
+        const res = await fetch('/api/sessions', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ agentName }),
+        });
+        const data = await res.json();
+        const fullUrl = `${location.origin}${data.inviteUrl}`;
+        inviteLink.textContent = fullUrl;
+        joinAsAgentBtn.href = `/call.html?session=${data.sessionId}&token=${data.inviteToken}&role=agent&name=${encodeURIComponent(agentName)}`;
+        inviteBox.classList.add('show');
+      } catch (e) {
+        alert('Failed to create session: ' + e.message);
+      } finally {
+        createBtn.disabled = false;
+        createBtn.textContent = 'Create session';
+      }
+    });
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(inviteLink.textContent);
+      copyFeedback.textContent = 'Copied!';
+      setTimeout(() => (copyFeedback.textContent = ''), 1500);
+    });
+  </script>
+</body>
+</html>

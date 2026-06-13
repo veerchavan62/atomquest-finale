@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relay — Admin</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand"><span class="dot"></span> Relay <small>operations console</small></div>
+    <a class="btn" href="/">New session</a>
+  </div>
+
+  <div class="page">
+    <h1>Operations dashboard</h1>
+    <p class="lede">Live and historical view of all support call sessions on this server.</p>
+
+    <div class="metric-grid" id="metricGrid"></div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="live">Live sessions</div>
+      <div class="tab" data-tab="history">Session history</div>
+    </div>
+
+    <div class="card" id="liveTab">
+      <table>
+        <thead>
+          <tr>
+            <th>Session</th>
+            <th>Agent</th>
+            <th>Status</th>
+            <th>Participants</th>
+            <th>Recording</th>
+            <th>Started</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="liveBody"></tbody>
+      </table>
+      <p id="liveEmpty" class="lede" style="display:none;margin-top:16px;">No live sessions right now.</p>
+    </div>
+
+    <div class="card" id="historyTab" style="display:none;">
+      <table>
+        <thead>
+          <tr>
+            <th>Session</th>
+            <th>Agent</th>
+            <th>Status</th>
+            <th>Created</th>
+            <th>Ended</th>
+            <th>Duration</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card" id="detailCard" style="display:none;margin-top:20px;">
+      <div class="row" style="justify-content:space-between;">
+        <h2 style="margin:0;">Session detail</h2>
+        <button id="closeDetail">Close</button>
+      </div>
+      <div id="detailContent" style="margin-top:12px;font-size:13px;"></div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
