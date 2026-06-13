@@ -1,3 +1,5 @@
+## Link-https://atomquest-finale-lfsl.onrender.com/
+
 # Relay — Self-Hosted Video Support Platform
 
 A real-time video calling platform built for customer support teams, with all
@@ -98,12 +100,12 @@ npm install
 node server/index.js
 ```
 
-Then open `http://localhost:3000`:
+:
 
 - **Agent flow:** enter your name → "Create session" → "Join as agent". Copy
   the generated invite link and send it to the customer.
 - **Customer flow:** open the invite link, enter your name when prompted.
-- **Admin dashboard:** `http://localhost:3000/admin.html`
+- **Admin dashboard:** `(https://atomquest-finale-lfsl.onrender.com/admin.html)`
 
 No environment variables or external services are required. `PORT` can be
 set to change the listening port (default `3000`).
